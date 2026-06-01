@@ -1,0 +1,58 @@
+import rodados.*
+
+describe "grupo de test de rodados" {
+  const deportes = new Dependencia(empleados = 45)
+  const cultura = new Dependencia(empleados = 31)
+  var cachito = new Corsa(color = "rojo")
+  method initialize(){
+    deportes.agregarAFlota(cachito)
+    deportes.agregarAFlota(new Corsa(color = "azul"))
+    deportes.agregarAFlota(new Corsa(color = "verde"))
+    deportes.agregarAFlota(new Kwid(tanqueAdicional=true))
+    deportes.agregarAFlota(new AutoEspecial(capacidad = 5, velocidad = 160, peso = 1200, color = "beige"))
+    cultura.agregarAFlota(cachito)
+    cultura.agregarAFlota(new Kwid(tanqueAdicional=true))
+    cultura.agregarAFlota(new Kwid(tanqueAdicional=true))
+    cultura.agregarAFlota(new Kwid(tanqueAdicional=false))
+    trafic.cambiarInterior(popular)
+    trafic.cambiarMotor(bataton)
+    cultura.agregarAFlota(trafic)
+  }
+
+  test "peso total flota de deportes" {
+      assert.equals(6450, deportes.pesoTotalFlota())
+  }
+  test "peso total flota de cultura" {
+      assert.equals(10700, cultura.pesoTotalFlota())
+  }
+  test "si está o no bien equipada deportes"{
+      assert.that(deportes.estaBienEquipada())
+  }
+    test "si está o no bien equipada cultura"{
+      assert.that(cultura.estaBienEquipada())
+  }
+    test "la capacidad total en color azul en deportes"{
+      assert.equals(2, deportes.capacidadTotalEnColor("azul"))
+    }
+    test "la capacidad total en color azul en cultura"{
+      assert.equals(3, cultura.capacidadTotalEnColor("azul"))
+    }
+    test "color rodado mas rapido en deportes"{
+      assert.equals("beige", deportes.colorDelRodadoMasRapido())
+    }
+    test "color rodado mas rapido en cultura"{
+      assert.equals("rojo", cultura.colorDelRodadoMasRapido())
+    }
+    test "es grande o no deportes"{
+      assert.that(deportes.esGrande())
+    }
+    test "es grande o no cultura"{
+      assert.that(cultura.esGrande())
+    }
+    test "capacidad faltante de deportes"{
+      assert.equals(25, deportes.capacidadFaltante())
+    }
+    test "capacidad faltante de cultura"{
+      assert.equals(5, cultura.capacidadFaltante())
+    }
+}
