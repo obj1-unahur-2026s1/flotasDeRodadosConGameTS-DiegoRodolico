@@ -59,7 +59,9 @@ class AutoEspecial {
 }
 class Dependencia{
   const flotaRodados = []
-  const empleados 
+  const empleados
+  const registrosPedidos = []
+
   method agregarAFlota(rodado) {
     flotaRodados.add(rodado)
   }
@@ -96,6 +98,29 @@ class Dependencia{
   method esGrande() {
     return flotaRodados.size() > 4 and empleados >= 40
   }
+  //PEDIDOS
+  method agregarPedido(nuevoPedido) {
+    registrosPedidos.add(nuevoPedido)
+  } 
+  method quitarPedido(pedidoAQuitar) {
+    registrosPedidos.remove(pedidoAQuitar)
+  }
+  method totalPasajerosPedido() {
+    return registrosPedidos.size({r=>r.pasajeros()})
+  }
+  method pedidosNoSatisfechos() {
+    return registrosPedidos.filter({p=>self.rodadoNoPuedenSatisfacer(p)})
+  } 
+  method rodadoNoPuedenSatisfacer(pedido){
+    return flotaRodados.all({r=>not pedido.puedeSatisfacer(r)})
+  } 
+  method todosPedidosRegistradosTienenIncompatibilidad(color) {
+    return registrosPedidos.all({p=>p.coloresIncompatibles(color)})
+  }
+  method relajarPedidos() {
+    registrosPedidos.forEach({p=>p.relajar()})
+  }
+
 }
 class Pedido{
   //DISTANCIA/TIEMPO/PASAJEROS/COLORES
