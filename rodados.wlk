@@ -97,3 +97,22 @@ class Dependencia{
     return flotaRodados.size() > 4 and empleados >= 40
   }
 }
+class Pedido{
+  //DISTANCIA/TIEMPO/PASAJEROS/COLORES
+  var property distancia = 0
+  var property tiempo = 0
+  var property pasajeros = 0 
+  var property coloresIncompatibles = []
+  method velocidad() {
+    return distancia / tiempo    
+  }
+  method puedeSatisfacer(auto) {
+    return (auto.velocidad() >= self.velocidad() + 10) and (self.pasajeros() <= auto.capacidad()) and not coloresIncompatibles.contains(auto.color())
+  }
+  method acelerar() {
+    tiempo -= 1
+  }
+  method relajar() {
+    tiempo += 1   
+  }
+}

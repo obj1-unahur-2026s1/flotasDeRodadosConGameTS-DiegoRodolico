@@ -55,4 +55,16 @@ describe "grupo de test de rodados" {
     test "capacidad faltante de cultura"{
       assert.equals(5, cultura.capacidadFaltante())
     }
+    test "cachito puede satisfacer pedido de 960 km con tiempo maximo de 8 horas"{
+        const pedido1 = new Pedido(distancia = 960, tiempo = 8, pasajeros = 4, coloresIncompatibles = ["azul","negro"])
+        assert.that(pedido1.puedeSatisfacer(cachito))
+    }
+    test "si agregamos el rojo a los colores incompatibles, o cambiamos la cantidad de pasajeros a 6, entonces cachito ya no puede satisfacer el pedido."{
+        const pedido1 = new Pedido(distancia = 960, tiempo = 8, pasajeros = 6, coloresIncompatibles = ["azul","negro","rojo"])
+        assert.notThat(pedido1.puedeSatisfacer(cachito))      
+    }
+    test "lo mismo si cambiamos el tiempo máximo a 6 horas, porque eso nos daría una velocidad requerida de 160 km/h." {
+        const pedido1 = new Pedido(distancia = 960, tiempo = 6, pasajeros = 4, coloresIncompatibles = ["azul","negro"])
+        assert.notThat(pedido1.puedeSatisfacer(cachito))        
+    }
 }
